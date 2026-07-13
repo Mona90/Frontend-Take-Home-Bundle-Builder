@@ -1,0 +1,166 @@
+{
+  "currency": "USD",
+  "shippingCents": 0,
+  "steps": [
+    {
+      "id": "cameras",
+      "index": 1,
+      "title": "Choose your cameras",
+      "icon": "camera",
+      "productIds": [
+        "wyze-cam-v4",
+        "wyze-cam-pan-v3",
+        "wyze-cam-floodlight-v2",
+        "wyze-duo-cam-doorbell",
+        "wyze-battery-cam-pro"
+      ]
+    },
+    {
+      "id": "plan",
+      "index": 2,
+      "title": "Choose your plan",
+      "icon": "shield",
+      "productIds": ["cam-unlimited"]
+    },
+    {
+      "id": "sensors",
+      "index": 3,
+      "title": "Choose your sensors",
+      "icon": "sensor",
+      "productIds": ["wyze-sense-motion-sensor", "wyze-sense-hub"]
+    },
+    {
+      "id": "protection",
+      "index": 4,
+      "title": "Add extra protection",
+      "icon": "lock",
+      "productIds": ["wyze-microsd-256"]
+    }
+  ],
+  "products": [
+    {
+      "id": "wyze-cam-v4",
+      "category": "cameras",
+      "stepId": "cameras",
+      "title": "Wyze Cam v4",
+      "description": "The cleanest Wyze Cam ever made, inside and out.",
+      "badge": "Save 22%",
+      "learnMoreUrl": "#",
+      "image": "/images/wyze-cam-v4.svg",
+      "priceCents": 2798,
+      "compareAtCents": 3598,
+      "selectable": true,
+      "variants": [
+        { "id": "black", "label": "Black", "swatch": "#2b2f36" },
+        { "id": "white", "label": "White", "swatch": "#e8eaed" },
+        { "id": "gray", "label": "Gray", "swatch": "#9aa1ab" }
+      ]
+    },
+    {
+      "id": "wyze-cam-pan-v3",
+      "category": "cameras",
+      "stepId": "cameras",
+      "title": "Wyze Cam Pan v3",
+      "description": "360° pan and 90° tilt security camera for indoors or out.",
+      "badge": "Save 22%",
+      "learnMoreUrl": "#",
+      "image": "/images/wyze-cam-pan-v3.svg",
+      "priceCents": 4298,
+      "compareAtCents": 5498,
+      "selectable": true,
+      "variants": [
+        { "id": "black", "label": "Black", "swatch": "#2b2f36" },
+        { "id": "white", "label": "White", "swatch": "#e8eaed" }
+      ]
+    },
+    {
+      "id": "wyze-cam-floodlight-v2",
+      "category": "cameras",
+      "stepId": "cameras",
+      "title": "Wyze Cam Floodlight v2",
+      "description": "2K floodlight camera with a 140° wide-angle view for your driveway.",
+      "badge": "Save 22%",
+      "learnMoreUrl": "#",
+      "image": "/images/wyze-cam-floodlight-v2.svg",
+      "priceCents": 7798,
+      "compareAtCents": 9998,
+      "selectable": true
+    },
+    {
+      "id": "wyze-duo-cam-doorbell",
+      "category": "cameras",
+      "stepId": "cameras",
+      "title": "Wyze Duo Cam Doorbell",
+      "description": "Two cameras. Two views. Double the porch protection.",
+      "learnMoreUrl": "#",
+      "image": "/images/wyze-duo-cam-doorbell.svg",
+      "priceCents": 8998,
+      "selectable": true
+    },
+    {
+      "id": "wyze-battery-cam-pro",
+      "category": "cameras",
+      "stepId": "cameras",
+      "title": "Wyze Battery Cam Pro",
+      "description": "Protect anywhere. See everything in 2.5K HDR. No power cord or electrician needed.",
+      "learnMoreUrl": "#",
+      "image": "/images/wyze-battery-cam-pro.svg",
+      "priceCents": 8998,
+      "selectable": true
+    },
+    {
+      "id": "cam-unlimited",
+      "category": "plan",
+      "stepId": "plan",
+      "title": "Cam Unlimited",
+      "description": "Unlimited cloud recording and smart alerts for every camera.",
+      "image": "/images/cam-unlimited.svg",
+      "priceCents": 999,
+      "priceSuffix": "/mo",
+      "selectable": true
+    },
+    {
+      "id": "wyze-sense-motion-sensor",
+      "category": "sensors",
+      "stepId": "sensors",
+      "title": "Wyze Sense Motion Sensor",
+      "description": "Detects motion up to 26 feet away and triggers your rules.",
+      "learnMoreUrl": "#",
+      "image": "/images/wyze-sense-motion-sensor.svg",
+      "priceCents": 1999,
+      "compareAtCents": 2599,
+      "selectable": true
+    },
+    {
+      "id": "wyze-sense-hub",
+      "category": "sensors",
+      "stepId": "sensors",
+      "title": "Wyze Sense Hub (Required)",
+      "description": "The hub that connects your sensors. Included free with your system.",
+      "image": "/images/wyze-sense-hub.svg",
+      "priceCents": 0,
+      "compareAtCents": 2999,
+      "selectable": false,
+      "required": true
+    },
+    {
+      "id": "wyze-microsd-256",
+      "category": "accessories",
+      "stepId": "protection",
+      "title": "Wyze MicroSD Card (256GB)",
+      "description": "Local storage for continuous recording, no subscription needed.",
+      "learnMoreUrl": "#",
+      "image": "/images/wyze-microsd-256.svg",
+      "priceCents": 619,
+      "selectable": true
+    }
+  ],
+  "seed": {
+    "wyze-cam-v4": { "activeVariantId": "black", "quantities": { "black": 2, "white": 0, "gray": 0 } },
+    "wyze-cam-pan-v3": { "activeVariantId": "black", "quantities": { "black": 2, "white": 0 } },
+    "wyze-sense-motion-sensor": { "activeVariantId": "default", "quantities": { "default": 2 } },
+    "wyze-sense-hub": { "activeVariantId": "default", "quantities": { "default": 1 } },
+    "wyze-microsd-256": { "activeVariantId": "default", "quantities": { "default": 2 } },
+    "cam-unlimited": { "activeVariantId": "default", "quantities": { "default": 1 } }
+  }
+}

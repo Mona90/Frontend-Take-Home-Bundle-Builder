@@ -1,0 +1,107 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://bundle-builder/contracts/catalog.schema.json",
+  "title": "Bundle Builder Catalog",
+  "description": "The data source that drives the entire UI. Adding/editing products, variants, badges, prices, or steps is a data-only change.",
+  "type": "object",
+  "required": ["currency", "steps", "products", "seed"],
+  "additionalProperties": false,
+  "properties": {
+    "currency": {
+      "type": "string",
+      "description": "ISO 4217 code used for formatting (e.g. USD).",
+      "minLength": 3,
+      "maxLength": 3
+    },
+    "shippingCents": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Static shipping amount in cents (0 = FREE in the seed)."
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/step" }
+    },
+    "products": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/product" }
+    },
+    "seed": {
+      "type": "object",
+      "description": "Initial per-variant quantities and active variant, so first load matches the design.",
+      "additionalProperties": { "$ref": "#/definitions/seedEntry" }
+    }
+  },
+  "definitions": {
+    "category": {
+      "type": "string",
+      "enum": ["cameras", "sensors", "accessories", "plan"]
+    },
+    "step": {
+      "type": "object",
+      "required": ["id", "index", "title", "productIds"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "index": { "type": "integer", "minimum": 1 },
+        "title": { "type": "string" },
+        "icon": { "type": "string" },
+        "productIds": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "variant": {
+      "type": "object",
+      "required": ["id", "label", "swatch"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "label": { "type": "string" },
+        "swatch": { "type": "string", "description": "hex color or thumbnail path" },
+        "priceCents": { "type": "integer", "minimum": 0 },
+        "compareAtCents": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "product": {
+      "type": "object",
+      "required": ["id", "category", "stepId", "title", "image", "priceCents", "selectable"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "category": { "$ref": "#/definitions/category" },
+        "stepId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "badge": { "type": "string" },
+        "learnMoreUrl": { "type": "string" },
+        "image": { "type": "string" },
+        "priceCents": { "type": "integer", "minimum": 0 },
+        "compareAtCents": { "type": "integer", "minimum": 0 },
+        "priceSuffix": { "type": "string", "description": "e.g. /mo" },
+        "selectable": {
+          "type": "boolean",
+          "description": "false = appears in review with no add-control (required hub, seeded plan)."
+        },
+        "required": { "type": "boolean" },
+        "variants": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/definitions/variant" }
+        }
+      }
+    },
+    "seedEntry": {
+      "type": "object",
+      "required": ["activeVariantId", "quantities"],
+      "additionalProperties": false,
+      "properties": {
+        "activeVariantId": { "type": "string" },
+        "quantities": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        }
+      }
+    }
+  }
+}
